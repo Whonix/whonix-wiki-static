@@ -554,22 +554,24 @@ a:hover { color: var(--link-hover); text-decoration: underline; text-underline-o
 /* GitHub link: the shared button block above gives it inline-block with NO gap, so the logo
    butts against the text. inline-flex + gap (the icon-bullet-list idiom) spaces it and scales
    with the font; this rule follows the group so it wins the display. */
-.github-link-widget { display: inline-flex; align-items: center; gap: 0.4em; }
+.github-link-widget { display: inline-flex; align-items: baseline; gap: 0.4em; max-width: 100%; vertical-align: top; }
 /* GitHub pill internals: a per-type FA icon + muted owner/repo/path CONTEXT + the one bold
-   distinguishing KEY (filename / #number / @short-sha). The context ellipsizes from its end on a
-   narrow column while the key does not shrink, so the filename stays visible -- CSS-only, no JS.
-   The icon takes currentColor (theme-correct in dark, unlike a fixed-fill brand <img>). */
+   distinguishing KEY (filename / #number / @short-sha). The link text WRAPS and long path/file
+   tokens break anywhere, so the full key stays readable and the pill never overflows a narrow
+   column (a long filename can exceed a phone width and must not be clipped or truncated) --
+   CSS-only, no JS. The icon takes currentColor (theme-correct in dark, unlike a fixed-fill <img>). */
 .github-link-widget .gh-icon { color: var(--muted); flex: none; }
 /* DIRECT child only: a {{#githublink}} pill also contains a nested .ext-link-to-archive > a
    (the archive marker), which must keep its own center-aligned 24x24 box -- a descendant
-   `.github-link-widget a` would clobber it. */
-.github-link-widget > a { display: inline-flex; align-items: baseline; min-width: 0; max-width: 100%; overflow: hidden; }
-.github-link-widget .gh-ctx { color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.github-link-widget .gh-key { flex: 0 0 auto; white-space: nowrap; }
-/* A pill that is the sole content of a table cell gets .cell-link-solo (display: inline-block),
-   which would drop the flex context the ctx-ellipsis/key layout needs; keep it flex (the >=24px
-   tap box from .cell-link-solo still applies). */
-.wiki-content :is(td, th) .github-link-widget > a.cell-link-solo { display: inline-flex; }
+   `.github-link-widget a` would clobber it. The min-width:0 lets the link shrink below its
+   content width inside the flex widget so the wrap engages. */
+.github-link-widget > a { min-width: 0; overflow-wrap: anywhere; }
+.github-link-widget .gh-ctx { color: var(--muted); }
+/* In a table cell the solo-pill anchor has a 24px min-width floor (`.cell-link-solo` below) and the
+   cell shrinks to fit, so wrapping a long key breaks it char-by-char into a crushed column. Keep the
+   key on one line here and let the table's own overflow-x:auto scroll it instead (wrapping stays on
+   for the list/paragraph case, where there is no shrink-to-fit floor). */
+.wiki-content :is(td, th) .github-link-widget > a.cell-link-solo { white-space: nowrap; overflow-wrap: normal; }
 /* Unified inline link-icon family: .link-icon-widget wraps a small brand <img class="link-icon">
    beside the link text (one size token, markup-sized). .link-icon is EXCLUDED from the info-box
    46px cap below so a callout can never blow it up -- the root fix for the cross-wiki (Authenticode)
