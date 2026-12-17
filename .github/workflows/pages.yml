@@ -11,10 +11,11 @@ name: Deploy Pages
     branches: [master]
   workflow_dispatch:
 
+# Least privilege at the workflow level; each job widens only what it needs (build reads, deploy
+# writes). Keeping pages:write / id-token:write off the top level keeps them out of `build`, which
+# checks out the ref and runs repo scripts but only uploads an artifact.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Serialize deploys; never cancel an in-flight publish mid-way.
 concurrency:
@@ -37,6 +38,11 @@ jobs:
     # Build/upload ONLY in the stage orgs; the org-ai-assisted mirror has no Pages site. Skipping
     # build also skips deploy (needs: build). Byte-identical across both stage repos.
     if: github.repository_owner != 'org-ai-assisted'
+    # Read-only: checkout (contents) + configure-pages reads the Pages config (pages: read). This
+    # job runs repo scripts on the triggering ref, so it must NOT hold pages:write / id-token:write.
+    permissions:
+      contents: read
+      pages: read
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -72,6 +78,10 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
         with:
           path: _site
+          # Default is 1 day. Widen the window so a human recovering a transient deploy flake with
+          # "Re-run failed jobs" (which re-runs deploy only, reusing THIS artifact) still finds it
+          # days later -- without it the rerun path silently expires overnight.
+          retention-days: 7
 
   deploy:
     runs-on: ubuntu-latest
@@ -81,6 +91,11 @@ jobs:
     if: github.repository_owner != 'org-ai-assisted'
     # 20 min: a hung publish job must not sit at the 6h job default.
     timeout-minutes: 20
+    # Only the publisher gets write: deploy-pages mints an OIDC token (id-token) and writes the
+    # Pages deployment (pages). It does not check out the repo, so no contents scope.
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
