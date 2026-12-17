@@ -21,23 +21,27 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Two jobs (GitHub's canonical Pages shape): `build` assembles + uploads the github-pages
+# artifact, `deploy` publishes it. The split is what keeps a rerun idempotent: actions/deploy-pages
+# 5xx's intermittently on GitHub-side infra, and the DEFAULT "Re-run failed jobs" button re-runs
+# ONLY the failed job. With publish isolated in `deploy`, that rerun re-runs deploy alone -- it does
+# NOT re-upload, so the run can never hold a second `github-pages` artifact (which makes deploy-pages
+# refuse: "Multiple artifacts named github-pages ... Artifact count is N"). Artifacts are per-run,
+# and only `build` ever creates one, exactly once per run.
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     # 20, not 10: uploading the full static-site artifact (thousands of files +
-    # media) can exceed 10 min on a slow runner and cancel the deploy.
+    # media) can exceed 10 min on a slow runner and cancel the build.
     timeout-minutes: 20
-    # Publish Pages ONLY in the stage orgs; the org-ai-assisted mirror has no Pages site, so the
-    # deploy-pages step would fail there. Byte-identical across both stage repos.
+    # Build/upload ONLY in the stage orgs; the org-ai-assisted mirror has no Pages site. Skipping
+    # build also skips deploy (needs: build). Byte-identical across both stage repos.
     if: github.repository_owner != 'org-ai-assisted'
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          # No git op runs after checkout (rsync + transform + Pages deploy via OIDC), so do not
+          # No git op runs after checkout (rsync + transform + artifact upload), so do not
           # leave the checkout token in .git/config for later steps to read.
           persist-credentials: false
       - name: Stage site (exclude repo-only files from the published artifact)
@@ -68,6 +72,19 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
         with:
           path: _site
+
+  deploy:
+    runs-on: ubuntu-latest
+    # Publish the artifact built above. `needs: build` means a skipped build (the mirror) skips this
+    # too, and "Re-run failed jobs" after a publish flake re-runs THIS job only -- no re-upload.
+    needs: build
+    if: github.repository_owner != 'org-ai-assisted'
+    # 20 min: a hung publish job must not sit at the 6h job default.
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
