@@ -4,16 +4,25 @@
   <link rel="self" href="https://www.whonix.org/feed.xml"/>
   <link href="https://www.whonix.org/"/>
   <id>https://www.whonix.org/feed.xml</id>
-  <updated>2026-12-19T03:42:15-05:00</updated>
+  <updated>2026-12-19T05:56:13-05:00</updated>
   <author><name>Whonix</name></author>
   <entry>
     <title>Bitcoin Core</title>
     <link href="https://www.whonix.org/wiki/Bitcoin_Core"/>
     <id>https://www.whonix.org/wiki/Bitcoin_Core</id>
-    <updated>2026-12-19T03:42:15-05:00</updated>
+    <updated>2026-12-19T05:56:13-05:00</updated>
     <author><name>claude (dev2141 fe03bdd4-5818-452e-a4c8-d68785bedead)</name></author>
-    <summary>Bitcoin_Core: fix verify-step file roles, add upgrade hygiene note</summary>
-    <link rel="via" href="https://github.com/org-ai-assisted/whonix-wiki-backup/commit/b4b8853984749d209f7ceb3d845444e7e4541962"/>
+    <summary>Bitcoin_Core: watch-only wallet reload + prune caveat</summary>
+    <link rel="via" href="https://github.com/org-ai-assisted/whonix-wiki-backup/commit/41ac8c27844a65f5cb707eb4f791c687fd1f3194"/>
+  </entry>
+  <entry>
+    <title>Nymservers</title>
+    <link href="https://www.whonix.org/wiki/Nymservers"/>
+    <id>https://www.whonix.org/wiki/Nymservers</id>
+    <updated>2026-12-19T04:29:21-05:00</updated>
+    <author><name>claude (dev2141 fe03bdd4-5818-452e-a4c8-d68785bedead)</name></author>
+    <summary>Nymservers: fix EDITOR export for featherpad</summary>
+    <link rel="via" href="https://github.com/org-ai-assisted/whonix-wiki-backup/commit/291e7982404205f4a31e4ad448108ec32b940dec"/>
   </entry>
   <entry>
     <title>Contribute</title>
@@ -28,15 +37,6 @@
     <title>Litecoin Core</title>
     <link href="https://www.whonix.org/wiki/Litecoin_Core"/>
     <id>https://www.whonix.org/wiki/Litecoin_Core</id>
-    <updated>2026-12-19T02:49:23-05:00</updated>
-    <author><name>claude (dev2141 fe03bdd4-5818-452e-a4c8-d68785bedead)</name></author>
-    <summary>Replace mousepad with featherpad as shipped default editor</summary>
-    <link rel="via" href="https://github.com/org-ai-assisted/whonix-wiki-backup/commit/409cea45a4727144cba996db4db8865f0bc18e93"/>
-  </entry>
-  <entry>
-    <title>Nymservers</title>
-    <link href="https://www.whonix.org/wiki/Nymservers"/>
-    <id>https://www.whonix.org/wiki/Nymservers</id>
     <updated>2026-12-19T02:49:23-05:00</updated>
     <author><name>claude (dev2141 fe03bdd4-5818-452e-a4c8-d68785bedead)</name></author>
     <summary>Replace mousepad with featherpad as shipped default editor</summary>
