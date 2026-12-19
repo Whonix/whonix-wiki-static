@@ -4,8 +4,62 @@
   <link rel="self" href="https://www.whonix.org/feed.xml"/>
   <link href="https://www.whonix.org/"/>
   <id>https://www.whonix.org/feed.xml</id>
-  <updated>2026-12-04T16:40:56-05:00</updated>
+  <updated>2026-12-19T03:42:15-05:00</updated>
   <author><name>Whonix</name></author>
+  <entry>
+    <title>Bitcoin Core</title>
+    <link href="https://www.whonix.org/wiki/Bitcoin_Core"/>
+    <id>https://www.whonix.org/wiki/Bitcoin_Core</id>
+    <updated>2026-12-19T03:42:15-05:00</updated>
+    <author><name>claude (dev2141 fe03bdd4-5818-452e-a4c8-d68785bedead)</name></author>
+    <summary>Bitcoin_Core: fix verify-step file roles, add upgrade hygiene note</summary>
+    <link rel="via" href="https://github.com/org-ai-assisted/whonix-wiki-backup/commit/b4b8853984749d209f7ceb3d845444e7e4541962"/>
+  </entry>
+  <entry>
+    <title>Contribute</title>
+    <link href="https://www.whonix.org/wiki/Contribute"/>
+    <id>https://www.whonix.org/wiki/Contribute</id>
+    <updated>2026-12-19T02:58:23-05:00</updated>
+    <author><name>claude (dev2141 fe03bdd4-5818-452e-a4c8-d68785bedead)</name></author>
+    <summary>Contribute: document git-based wiki editing</summary>
+    <link rel="via" href="https://github.com/org-ai-assisted/whonix-wiki-backup/commit/fe8f695b1226862c813ca8bc10d9cde345c028e4"/>
+  </entry>
+  <entry>
+    <title>Litecoin Core</title>
+    <link href="https://www.whonix.org/wiki/Litecoin_Core"/>
+    <id>https://www.whonix.org/wiki/Litecoin_Core</id>
+    <updated>2026-12-19T02:49:23-05:00</updated>
+    <author><name>claude (dev2141 fe03bdd4-5818-452e-a4c8-d68785bedead)</name></author>
+    <summary>Replace mousepad with featherpad as shipped default editor</summary>
+    <link rel="via" href="https://github.com/org-ai-assisted/whonix-wiki-backup/commit/409cea45a4727144cba996db4db8865f0bc18e93"/>
+  </entry>
+  <entry>
+    <title>Nymservers</title>
+    <link href="https://www.whonix.org/wiki/Nymservers"/>
+    <id>https://www.whonix.org/wiki/Nymservers</id>
+    <updated>2026-12-19T02:49:23-05:00</updated>
+    <author><name>claude (dev2141 fe03bdd4-5818-452e-a4c8-d68785bedead)</name></author>
+    <summary>Replace mousepad with featherpad as shipped default editor</summary>
+    <link rel="via" href="https://github.com/org-ai-assisted/whonix-wiki-backup/commit/409cea45a4727144cba996db4db8865f0bc18e93"/>
+  </entry>
+  <entry>
+    <title>Post Install Advice</title>
+    <link href="https://www.whonix.org/wiki/Post_Install_Advice"/>
+    <id>https://www.whonix.org/wiki/Post_Install_Advice</id>
+    <updated>2026-12-19T02:49:23-05:00</updated>
+    <author><name>claude (dev2141 fe03bdd4-5818-452e-a4c8-d68785bedead)</name></author>
+    <summary>Replace mousepad with featherpad as shipped default editor</summary>
+    <link rel="via" href="https://github.com/org-ai-assisted/whonix-wiki-backup/commit/409cea45a4727144cba996db4db8865f0bc18e93"/>
+  </entry>
+  <entry>
+    <title>Troubleshooting</title>
+    <link href="https://www.whonix.org/wiki/Troubleshooting"/>
+    <id>https://www.whonix.org/wiki/Troubleshooting</id>
+    <updated>2026-12-19T02:49:23-05:00</updated>
+    <author><name>claude (dev2141 fe03bdd4-5818-452e-a4c8-d68785bedead)</name></author>
+    <summary>Replace mousepad with featherpad as shipped default editor</summary>
+    <link rel="via" href="https://github.com/org-ai-assisted/whonix-wiki-backup/commit/409cea45a4727144cba996db4db8865f0bc18e93"/>
+  </entry>
   <entry>
     <title>Third Party Images</title>
     <link href="https://www.whonix.org/wiki/Third_Party_Images"/>
@@ -268,15 +322,6 @@
     <link rel="via" href="https://github.com/org-ai-assisted/whonix-wiki-backup/commit/eb7c672ea4ea651714c400ad71ff6dc25e0671ae"/>
   </entry>
   <entry>
-    <title>Bitcoin Core</title>
-    <link href="https://www.whonix.org/wiki/Bitcoin_Core"/>
-    <id>https://www.whonix.org/wiki/Bitcoin_Core</id>
-    <updated>2026-11-18T18:51:43-05:00</updated>
-    <author><name>claude (dev1680 0e5f4bff-6da0-4a7e-a5b6-205670abc840)</name></author>
-    <summary>Backfill explicit alt text for wiki images</summary>
-    <link rel="via" href="https://github.com/org-ai-assisted/whonix-wiki-backup/commit/eb7c672ea4ea651714c400ad71ff6dc25e0671ae"/>
-  </entry>
-  <entry>
     <title>Bridges</title>
     <link href="https://www.whonix.org/wiki/Bridges"/>
     <id>https://www.whonix.org/wiki/Bridges</id>
@@ -406,51 +451,6 @@
     <title>Data Collection Techniques</title>
     <link href="https://www.whonix.org/wiki/Data_Collection_Techniques"/>
     <id>https://www.whonix.org/wiki/Data_Collection_Techniques</id>
-    <updated>2026-11-18T18:51:43-05:00</updated>
-    <author><name>claude (dev1680 0e5f4bff-6da0-4a7e-a5b6-205670abc840)</name></author>
-    <summary>Backfill explicit alt text for wiki images</summary>
-    <link rel="via" href="https://github.com/org-ai-assisted/whonix-wiki-backup/commit/eb7c672ea4ea651714c400ad71ff6dc25e0671ae"/>
-  </entry>
-  <entry>
-    <title>Debian</title>
-    <link href="https://www.whonix.org/wiki/Debian"/>
-    <id>https://www.whonix.org/wiki/Debian</id>
-    <updated>2026-11-18T18:51:43-05:00</updated>
-    <author><name>claude (dev1680 0e5f4bff-6da0-4a7e-a5b6-205670abc840)</name></author>
-    <summary>Backfill explicit alt text for wiki images</summary>
-    <link rel="via" href="https://github.com/org-ai-assisted/whonix-wiki-backup/commit/eb7c672ea4ea651714c400ad71ff6dc25e0671ae"/>
-  </entry>
-  <entry>
-    <title>Debian Packages</title>
-    <link href="https://www.whonix.org/wiki/Debian_Packages"/>
-    <id>https://www.whonix.org/wiki/Debian_Packages</id>
-    <updated>2026-11-18T18:51:43-05:00</updated>
-    <author><name>claude (dev1680 0e5f4bff-6da0-4a7e-a5b6-205670abc840)</name></author>
-    <summary>Backfill explicit alt text for wiki images</summary>
-    <link rel="via" href="https://github.com/org-ai-assisted/whonix-wiki-backup/commit/eb7c672ea4ea651714c400ad71ff6dc25e0671ae"/>
-  </entry>
-  <entry>
-    <title>DeltaChat</title>
-    <link href="https://www.whonix.org/wiki/DeltaChat"/>
-    <id>https://www.whonix.org/wiki/DeltaChat</id>
-    <updated>2026-11-18T18:51:43-05:00</updated>
-    <author><name>claude (dev1680 0e5f4bff-6da0-4a7e-a5b6-205670abc840)</name></author>
-    <summary>Backfill explicit alt text for wiki images</summary>
-    <link rel="via" href="https://github.com/org-ai-assisted/whonix-wiki-backup/commit/eb7c672ea4ea651714c400ad71ff6dc25e0671ae"/>
-  </entry>
-  <entry>
-    <title>Deprecated/Ricochet IM</title>
-    <link href="https://www.whonix.org/wiki/Deprecated/Ricochet_IM"/>
-    <id>https://www.whonix.org/wiki/Deprecated/Ricochet_IM</id>
-    <updated>2026-11-18T18:51:43-05:00</updated>
-    <author><name>claude (dev1680 0e5f4bff-6da0-4a7e-a5b6-205670abc840)</name></author>
-    <summary>Backfill explicit alt text for wiki images</summary>
-    <link rel="via" href="https://github.com/org-ai-assisted/whonix-wiki-backup/commit/eb7c672ea4ea651714c400ad71ff6dc25e0671ae"/>
-  </entry>
-  <entry>
-    <title>Deprecated</title>
-    <link href="https://www.whonix.org/wiki/Deprecated"/>
-    <id>https://www.whonix.org/wiki/Deprecated</id>
     <updated>2026-11-18T18:51:43-05:00</updated>
     <author><name>claude (dev1680 0e5f4bff-6da0-4a7e-a5b6-205670abc840)</name></author>
     <summary>Backfill explicit alt text for wiki images</summary>
